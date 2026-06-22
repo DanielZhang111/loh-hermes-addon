@@ -98,15 +98,20 @@ def plan_node(
 ) -> dict[str, Any]:
     """Mark the graph as ready to execute the current ticket."""
 
-    _require_prompt(runtime)
-    return _state_update(
-        state,
-        status_flag="planning",
-        metadata={
-            "loh_phase": "planning",
-            "max_iterations": str(_max_iterations(runtime)),
-        },
-    )
+    try:
+        _require_prompt(runtime)
+        return _state_update(
+            state,
+            status_flag="planning",
+            metadata={
+                "loh_phase": "planning",
+                "max_iterations": str(_max_iterations(runtime)),
+            },
+        )
+    except ValueError:
+        raise
+    except Exception as exc:
+        return _node_error_update(state, "planning", exc)
 
 
 async def execute_node(
@@ -173,25 +178,29 @@ def evaluate_node(
 ) -> dict[str, Any]:
     """Evaluate the latest terminal run and parsed test report."""
 
-    evaluator = StrictEvaluator(min_coverage=_min_coverage(runtime))
-    report_path = _resolve_report_path(state.project_root, runtime)
-    result = evaluator.evaluate(
-        report_path,
-        terminal_exit_code=state.last_run_exit_code,
-    )
-    exhausted = (
-        not result.passed
-        and state.iteration_counter >= _max_iterations(runtime)
-    )
-    status_flag = (
-        "complete" if result.passed else "failed" if exhausted else state.status_flag
-    )
+    try:
+        evaluator = StrictEvaluator(min_coverage=_min_coverage(runtime))
+        report_path = _resolve_report_path(state.project_root, runtime)
+        result = evaluator.evaluate(
+            report_path,
+            terminal_exit_code=state.last_run_exit_code,
+            project_root=state.project_root,
+        )
+        exhausted = not result.passed and _execute_attempts_exhausted(state, runtime)
+        status_flag = (
+            "complete" if result.passed else "failed" if exhausted else state.status_flag
+        )
 
-    return _state_update(
-        state,
-        status_flag=status_flag,
-        metadata=_evaluation_metadata(result, exhausted=exhausted),
-    )
+        return _state_update(
+            state,
+            status_flag=status_flag,
+            evaluation_passed=result.passed,
+            metadata=_evaluation_metadata(result, exhausted=exhausted),
+        )
+    except SecurityAbort:
+        raise
+    except Exception as exc:
+        return _node_error_update(state, "evaluating", exc)
 
 
 def fix_node(
@@ -199,17 +208,20 @@ def fix_node(
 ) -> dict[str, Any]:
     """Prepare a retry attempt after a failed strict evaluation."""
 
-    next_iteration = state.iteration_counter + 1
-    return _state_update(
-        state,
-        status_flag="fixing",
-        iteration_counter=next_iteration,
-        metadata={
-            "loh_phase": "fixing",
-            "retry_iteration": str(next_iteration),
-            "max_iterations": str(_max_iterations(runtime)),
-        },
-    )
+    try:
+        next_iteration = state.iteration_counter + 1
+        return _state_update(
+            state,
+            status_flag="fixing",
+            iteration_counter=next_iteration,
+            metadata={
+                "loh_phase": "fixing",
+                "retry_iteration": str(next_iteration),
+                "max_iterations": str(_max_iterations(runtime)),
+            },
+        )
+    except Exception as exc:
+        return _node_error_update(state, "fixing", exc)
 
 
 def route_after_evaluate(
@@ -217,9 +229,9 @@ def route_after_evaluate(
 ) -> RouteName:
     """Route to END on success or exhausted retries; otherwise request a fix."""
 
-    if state.metadata_summary.get("evaluation_passed") == "true":
+    if state.evaluation_passed is True:
         return END
-    if state.iteration_counter >= _max_iterations(runtime):
+    if _execute_attempts_exhausted(state, runtime):
         return END
     return "fix"
 
@@ -242,6 +254,16 @@ def _max_iterations(runtime: Runtime[LOHGraphContext]) -> int:
     return max_iterations
 
 
+def _max_execute_attempts(runtime: Runtime[LOHGraphContext]) -> int:
+    return max(1, _max_iterations(runtime))
+
+
+def _execute_attempts_exhausted(
+    state: ProjectState, runtime: Runtime[LOHGraphContext]
+) -> bool:
+    return state.iteration_counter + 1 >= _max_execute_attempts(runtime)
+
+
 def _min_coverage(runtime: Runtime[LOHGraphContext]) -> float:
     raw_value = runtime.context.get("min_coverage", 0.0)
     try:
@@ -260,13 +282,21 @@ def _resolve_report_path(
         path = Path(configured).expanduser()
         if not path.is_absolute():
             path = root / path
-        return path.resolve()
+        return _ensure_path_inside_root(path.resolve(), root)
 
     for candidate in DEFAULT_REPORT_CANDIDATES:
         path = (root / candidate).resolve()
         if path.exists():
-            return path
+            return _ensure_path_inside_root(path, root)
     return root / DEFAULT_REPORT_CANDIDATES[0]
+
+
+def _ensure_path_inside_root(path: Path, root: Path) -> Path:
+    try:
+        path.relative_to(root)
+    except ValueError as exc:
+        raise SecurityAbort(f"test report path '{path}' escapes project_root") from exc
+    return path
 
 
 def _evaluation_metadata(
@@ -297,6 +327,7 @@ def _state_update(
     iteration_counter: int | None = None,
     last_run_exit_code: int | None = None,
     artifact_log_path: str | None = None,
+    evaluation_passed: bool | None = None,
     metadata: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     data = state.model_dump()
@@ -308,6 +339,22 @@ def _state_update(
         data["last_run_exit_code"] = last_run_exit_code
     if artifact_log_path is not None:
         data["artifact_log_path"] = artifact_log_path
+    if evaluation_passed is not None:
+        data["evaluation_passed"] = evaluation_passed
     if metadata:
         data["metadata_summary"] = {**state.metadata_summary, **metadata}
     return ProjectState.model_validate(data).model_dump()
+
+
+def _node_error_update(
+    state: ProjectState, phase: str, exc: Exception
+) -> dict[str, Any]:
+    return _state_update(
+        state,
+        status_flag="failed",
+        metadata={
+            "loh_phase": phase,
+            "error_type": exc.__class__.__name__,
+            "error_summary": compact_line(str(exc) or repr(exc)),
+        },
+    )

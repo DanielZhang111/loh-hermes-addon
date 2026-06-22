@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+from .runner import SecurityAbort
+
 
 class EvaluationReportError(ValueError):
     """Raised when a test report cannot be parsed into evaluation counts."""
@@ -71,12 +73,15 @@ class StrictEvaluator:
         self,
         report_path: str | os.PathLike[str] | None,
         terminal_exit_code: int | None,
+        *,
+        project_root: str | os.PathLike[str] | None = None,
     ) -> EvaluationResult:
         """Return whether a run may advance across the graph edge.
 
         A run passes only when the terminal exit code is zero, the report can be
         parsed, no failed or errored tests are present, and the configured
-        coverage threshold is satisfied.
+        coverage threshold is satisfied. When ``project_root`` is provided, the
+        report path must resolve inside that root.
         """
 
         violations: list[str] = []
@@ -90,9 +95,13 @@ class StrictEvaluator:
         if report_path is None:
             violations.append("test report path was not provided")
         else:
-            resolved_report_path = Path(report_path).expanduser().resolve()
+            resolved_report_path = self._resolve_report_path(
+                report_path, project_root=project_root
+            )
             try:
-                counts = self.parse_report(resolved_report_path)
+                counts = self.parse_report(
+                    resolved_report_path, project_root=project_root
+                )
             except EvaluationReportError as exc:
                 violations.append(str(exc))
 
@@ -123,10 +132,19 @@ class StrictEvaluator:
             report_path=resolved_report_path,
         )
 
-    def parse_report(self, report_path: str | os.PathLike[str]) -> _ReportCounts:
-        """Parse a JUnit XML or JSON test report."""
+    def parse_report(
+        self,
+        report_path: str | os.PathLike[str],
+        *,
+        project_root: str | os.PathLike[str] | None = None,
+    ) -> _ReportCounts:
+        """Parse a JUnit XML or JSON test report.
 
-        path = Path(report_path).expanduser().resolve()
+        When ``project_root`` is provided, the report path must resolve inside
+        that root.
+        """
+
+        path = self._resolve_report_path(report_path, project_root=project_root)
         if not path.exists():
             raise EvaluationReportError(f"test report not found: {path}")
         if not path.is_file():
@@ -140,6 +158,26 @@ class StrictEvaluator:
         raise EvaluationReportError(
             f"unsupported test report format '{suffix or '<none>'}' for {path}"
         )
+
+    def _resolve_report_path(
+        self,
+        report_path: str | os.PathLike[str],
+        *,
+        project_root: str | os.PathLike[str] | None,
+    ) -> Path:
+        path = Path(report_path).expanduser()
+        if project_root is None:
+            return path.resolve()
+
+        root = Path(project_root).expanduser().resolve()
+        if not path.is_absolute():
+            path = root / path
+        resolved = path.resolve()
+        try:
+            resolved.relative_to(root)
+        except ValueError as exc:
+            raise SecurityAbort(f"test report path '{resolved}' escapes project_root") from exc
+        return resolved
 
     def _parse_junit_xml(self, path: Path) -> _ReportCounts:
         try:

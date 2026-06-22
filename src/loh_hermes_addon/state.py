@@ -47,6 +47,7 @@ class ProjectState(BaseModel):
     status_flag: StatusFlag = "planning"
     last_run_exit_code: Optional[int] = None
     artifact_log_path: Optional[str] = None
+    evaluation_passed: Optional[bool] = None
     metadata_summary: Dict[str, str] = Field(default_factory=dict)
 
     @field_validator("project_root")

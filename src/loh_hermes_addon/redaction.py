@@ -16,7 +16,12 @@ _PRIVATE_KEY_RE = re.compile(
 _ASSIGNMENT_SECRET_RE = re.compile(
     r"(?i)\b(password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key)"
     r"(\s*[:=]\s*)"
-    r"([^\s'\";,]+)"
+    r"("
+    r"\"(?:\\.|[^\"\\])*\""
+    r"|'(?:\\.|[^'\\])*'"
+    r"|\{[^}\r\n]*\}"
+    r"|[^\s'\";,]+"
+    r")"
 )
 
 _SECRET_PATTERNS: Tuple[Tuple[str, Pattern[str]], ...] = (
@@ -155,6 +160,13 @@ class RedactingLogFilter(logging.Filter):
     """Logging filter that scrubs secrets before handlers persist records."""
 
     def filter(self, record: logging.LogRecord) -> bool:
+        if not hasattr(record, "original_msg"):
+            record.original_msg = record.msg
+        if not hasattr(record, "original_args"):
+            record.original_args = record.args
+        if record.exc_text and not hasattr(record, "original_exc_text"):
+            record.original_exc_text = record.exc_text
+
         record.msg = redact_text(record.getMessage())
         record.args = ()
         if record.exc_text:

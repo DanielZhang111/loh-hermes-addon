@@ -61,6 +61,9 @@ class SubprocessRunner:
     MAX_EXECUTION_SECONDS = 300
     SIGINT_GRACE_SECONDS = 10
     ALLOWED_BINARIES: FrozenSet[str] = frozenset({"black", "codex", "git", "pytest"})
+    ENV_WHITELIST: FrozenSet[str] = frozenset(
+        {"PATH", "HOME", "LANG", "LC_ALL", "CODEX_NON_INTERACTIVE"}
+    )
 
     _SHELL_META_RE = re.compile(r"(?:;|&&|\|\||`|\$\(|\n|\r)")
     _SAFE_BINARY_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
@@ -235,7 +238,11 @@ class SubprocessRunner:
         )
 
     def _build_environment(self, extra_env: Optional[Dict[str, str]]) -> Dict[str, str]:
-        env = dict(os.environ)
+        env = {
+            key: value
+            for key, value in os.environ.items()
+            if key in self.ENV_WHITELIST and key != "CODEX_NON_INTERACTIVE"
+        }
         if extra_env:
             for key, value in extra_env.items():
                 if not key or "=" in key or "\x00" in key or "\x00" in value:

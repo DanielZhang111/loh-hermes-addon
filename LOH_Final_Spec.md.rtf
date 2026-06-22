@@ -8,13 +8,9 @@
 {\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}
 {\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}
 {\list\listtemplateid4\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid301\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid4}
-{\list\listtemplateid5\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid401\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid5}
-{\list\listtemplateid6\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid501\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid6}
-{\list\listtemplateid7\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid601\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid7}
-{\list\listtemplateid8\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid701\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid8}
-{\list\listtemplateid9\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid801\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid9}}
-{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}{\listoverride\listid5\listoverridecount0\ls5}{\listoverride\listid6\listoverridecount0\ls6}{\listoverride\listid7\listoverridecount0\ls7}{\listoverride\listid8\listoverridecount0\ls8}{\listoverride\listid9\listoverridecount0\ls9}}
-\margl1440\margr1440\vieww11520\viewh7680\viewkind0
+{\list\listtemplateid5\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid401\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid5}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}{\listoverride\listid5\listoverridecount0\ls5}}
+\margl1440\margr1440\vieww38200\viewh20280\viewkind0
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
 
 \f0\fs24 \cf0 ## 
@@ -123,254 +119,6 @@
 \f3\b0\fs24 \cf0 The core 
 \f5\fs26 \strokec3 ProjectState
 \f3\fs24 \strokec3  data object is intentionally stripped of raw terminal outputs to prevent context windows from expanding out of control.\
-\pard\pardeftab720\sa298\partightenfactor0
-
-\f2\b\fs36 \cf0 2. Robust Evaluation Layer\
-\pard\pardeftab720\sa240\partightenfactor0
-
-\f3\b0\fs24 \cf0 The system must not rely on fragile string matching like 
-\f5\fs26 \strokec3 "100% passed"
-\f3\fs24 \strokec3  to verify code. It requires structured validation.\
-\pard\pardeftab720\sa280\partightenfactor0
-
-\f2\b\fs28 \cf0 2.1 The Validation Gate (
-\f4\fs30\fsmilli15210 StrictEvaluator
-\f2\fs28 )\
-\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
-\ls3\ilvl0
-\fs24 \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec3 Exit Codes:
-\f3\b0  The graph edge must enforce that an execution path is valid 
-\f2\b only
-\f3\b0  if the terminal returns an explicit 
-\f5\fs26 exit code 0
-\f3\fs24 .\
-\ls3\ilvl0
-\f2\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec3 Test Result Parsing:
-\f3\b0  The evaluator must read structured test exports (e.g., 
-\f5\fs26 pytest --junitxml=report.xml
-\f3\fs24  or JSON logs). The graph state will parse this file programmatically to extract exact metrics: 
-\f5\fs26 passed
-\f3\fs24 , 
-\f5\fs26 failed
-\f3\fs24 , and 
-\f5\fs26 errors
-\f3\fs24 .\
-\ls3\ilvl0
-\f2\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec3 Configurable Success Criteria:
-\f3\b0  Success metrics must be dynamic. For instance, a ticket can define its threshold as: 
-\f5\fs26 min_coverage=80%
-\f3\fs24  and 
-\f5\fs26 failed_tests==0
-\f3\fs24 .\
-\pard\pardeftab720\sa298\partightenfactor0
-
-\f2\b\fs36 \cf0 \strokec3 3. State Schema & Artifact Architecture\
-\pard\pardeftab720\sa240\partightenfactor0
-
-\f3\b0\fs24 \cf0 To resolve the conflict between saving state data and avoiding token bloat (context cleansing), the system splits data into 
-\f2\b \strokec3 Graph States
-\f3\b0 \strokec3  (small, metadata-only) and 
-\f2\b \strokec3 File Artifacts
-\f3\b0 \strokec3  (heavy text logs).\
-\pard\pardeftab720\sa280\partightenfactor0
-
-\f2\b\fs28 \cf0 3.1 The Persisted State Schema (
-\f4\fs30\fsmilli15210 ProjectState
-\f2\fs28 )\
-\pard\pardeftab720\sa240\partightenfactor0
-
-\f3\b0\fs24 \cf0 The core 
-\f5\fs26 \strokec3 ProjectState
-\f3\fs24 \strokec3  data object is intentionally stripped of raw terminal outputs to prevent context windows from expanding out of control.\
-\pard\pardeftab720\sa298\partightenfactor0
-
-\f2\b\fs36 \cf0 2. Robust Evaluation Layer\
-\pard\pardeftab720\sa240\partightenfactor0
-
-\f3\b0\fs24 \cf0 The system must not rely on fragile string matching like 
-\f5\fs26 \strokec3 "100% passed"
-\f3\fs24 \strokec3  to verify code. It requires structured validation.\
-\pard\pardeftab720\sa280\partightenfactor0
-
-\f2\b\fs28 \cf0 2.1 The Validation Gate (
-\f4\fs30\fsmilli15210 StrictEvaluator
-\f2\fs28 )\
-\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
-\ls4\ilvl0
-\fs24 \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec3 Exit Codes:
-\f3\b0  The graph edge must enforce that an execution path is valid 
-\f2\b only
-\f3\b0  if the terminal returns an explicit 
-\f5\fs26 exit code 0
-\f3\fs24 .\
-\ls4\ilvl0
-\f2\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec3 Test Result Parsing:
-\f3\b0  The evaluator must read structured test exports (e.g., 
-\f5\fs26 pytest --junitxml=report.xml
-\f3\fs24  or JSON logs). The graph state will parse this file programmatically to extract exact metrics: 
-\f5\fs26 passed
-\f3\fs24 , 
-\f5\fs26 failed
-\f3\fs24 , and 
-\f5\fs26 errors
-\f3\fs24 .\
-\ls4\ilvl0
-\f2\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec3 Configurable Success Criteria:
-\f3\b0  Success metrics must be dynamic. For instance, a ticket can define its threshold as: 
-\f5\fs26 min_coverage=80%
-\f3\fs24  and 
-\f5\fs26 failed_tests==0
-\f3\fs24 .\
-\pard\pardeftab720\sa298\partightenfactor0
-
-\f2\b\fs36 \cf0 \strokec3 3. State Schema & Artifact Architecture\
-\pard\pardeftab720\sa240\partightenfactor0
-
-\f3\b0\fs24 \cf0 To resolve the conflict between saving state data and avoiding token bloat (context cleansing), the system splits data into 
-\f2\b \strokec3 Graph States
-\f3\b0 \strokec3  (small, metadata-only) and 
-\f2\b \strokec3 File Artifacts
-\f3\b0 \strokec3  (heavy text logs).\
-\pard\pardeftab720\sa280\partightenfactor0
-
-\f2\b\fs28 \cf0 3.1 The Persisted State Schema (
-\f4\fs30\fsmilli15210 ProjectState
-\f2\fs28 )\
-\pard\pardeftab720\sa240\partightenfactor0
-
-\f3\b0\fs24 \cf0 The core 
-\f5\fs26 \strokec3 ProjectState
-\f3\fs24 \strokec3  data object is intentionally stripped of raw terminal outputs to prevent context windows from expanding out of control.\
-\pard\pardeftab720\sa298\partightenfactor0
-
-\f2\b\fs36 \cf0 2. Robust Evaluation Layer\
-\pard\pardeftab720\sa240\partightenfactor0
-
-\f3\b0\fs24 \cf0 The system must not rely on fragile string matching like 
-\f5\fs26 \strokec3 "100% passed"
-\f3\fs24 \strokec3  to verify code. It requires structured validation.\
-\pard\pardeftab720\sa280\partightenfactor0
-
-\f2\b\fs28 \cf0 2.1 The Validation Gate (
-\f4\fs30\fsmilli15210 StrictEvaluator
-\f2\fs28 )\
-\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
-\ls5\ilvl0
-\fs24 \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec3 Exit Codes:
-\f3\b0  The graph edge must enforce that an execution path is valid 
-\f2\b only
-\f3\b0  if the terminal returns an explicit 
-\f5\fs26 exit code 0
-\f3\fs24 .\
-\ls5\ilvl0
-\f2\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec3 Test Result Parsing:
-\f3\b0  The evaluator must read structured test exports (e.g., 
-\f5\fs26 pytest --junitxml=report.xml
-\f3\fs24  or JSON logs). The graph state will parse this file programmatically to extract exact metrics: 
-\f5\fs26 passed
-\f3\fs24 , 
-\f5\fs26 failed
-\f3\fs24 , and 
-\f5\fs26 errors
-\f3\fs24 .\
-\ls5\ilvl0
-\f2\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec3 Configurable Success Criteria:
-\f3\b0  Success metrics must be dynamic. For instance, a ticket can define its threshold as: 
-\f5\fs26 min_coverage=80%
-\f3\fs24  and 
-\f5\fs26 failed_tests==0
-\f3\fs24 .\
-\pard\pardeftab720\sa298\partightenfactor0
-
-\f2\b\fs36 \cf0 \strokec3 3. State Schema & Artifact Architecture\
-\pard\pardeftab720\sa240\partightenfactor0
-
-\f3\b0\fs24 \cf0 To resolve the conflict between saving state data and avoiding token bloat (context cleansing), the system splits data into 
-\f2\b \strokec3 Graph States
-\f3\b0 \strokec3  (small, metadata-only) and 
-\f2\b \strokec3 File Artifacts
-\f3\b0 \strokec3  (heavy text logs).\
-\pard\pardeftab720\sa280\partightenfactor0
-
-\f2\b\fs28 \cf0 3.1 The Persisted State Schema (
-\f4\fs30\fsmilli15210 ProjectState
-\f2\fs28 )\
-\pard\pardeftab720\sa240\partightenfactor0
-
-\f3\b0\fs24 \cf0 The core 
-\f5\fs26 \strokec3 ProjectState
-\f3\fs24 \strokec3  data object is intentionally stripped of raw terminal outputs to prevent context windows from expanding out of control.\
-\pard\pardeftab720\sa298\partightenfactor0
-
-\f2\b\fs36 \cf0 2. Robust Evaluation Layer\
-\pard\pardeftab720\sa240\partightenfactor0
-
-\f3\b0\fs24 \cf0 The system must not rely on fragile string matching like 
-\f5\fs26 \strokec3 "100% passed"
-\f3\fs24 \strokec3  to verify code. It requires structured validation.\
-\pard\pardeftab720\sa280\partightenfactor0
-
-\f2\b\fs28 \cf0 2.1 The Validation Gate (
-\f4\fs30\fsmilli15210 StrictEvaluator
-\f2\fs28 )\
-\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
-\ls6\ilvl0
-\fs24 \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec3 Exit Codes:
-\f3\b0  The graph edge must enforce that an execution path is valid 
-\f2\b only
-\f3\b0  if the terminal returns an explicit 
-\f5\fs26 exit code 0
-\f3\fs24 .\
-\ls6\ilvl0
-\f2\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec3 Test Result Parsing:
-\f3\b0  The evaluator must read structured test exports (e.g., 
-\f5\fs26 pytest --junitxml=report.xml
-\f3\fs24  or JSON logs). The graph state will parse this file programmatically to extract exact metrics: 
-\f5\fs26 passed
-\f3\fs24 , 
-\f5\fs26 failed
-\f3\fs24 , and 
-\f5\fs26 errors
-\f3\fs24 .\
-\ls6\ilvl0
-\f2\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec3 Configurable Success Criteria:
-\f3\b0  Success metrics must be dynamic. For instance, a ticket can define its threshold as: 
-\f5\fs26 min_coverage=80%
-\f3\fs24  and 
-\f5\fs26 failed_tests==0
-\f3\fs24 .\
-\pard\pardeftab720\sa298\partightenfactor0
-
-\f2\b\fs36 \cf0 \strokec3 3. State Schema & Artifact Architecture\
-\pard\pardeftab720\sa240\partightenfactor0
-
-\f3\b0\fs24 \cf0 To resolve the conflict between saving state data and avoiding token bloat (context cleansing), the system splits data into 
-\f2\b \strokec3 Graph States
-\f3\b0 \strokec3  (small, metadata-only) and 
-\f2\b \strokec3 File Artifacts
-\f3\b0 \strokec3  (heavy text logs).\
-\pard\pardeftab720\sa280\partightenfactor0
-
-\f2\b\fs28 \cf0 3.1 The Persisted State Schema (
-\f4\fs30\fsmilli15210 ProjectState
-\f2\fs28 )\
-\pard\pardeftab720\sa240\partightenfactor0
-
-\f3\b0\fs24 \cf0 The core 
-\f5\fs26 \strokec3 ProjectState
-\f3\fs24 \strokec3  data object is intentionally stripped of raw terminal outputs to prevent context windows from expanding out of control.\
 \pard\pardeftab720\partightenfactor0
 
 \f5\fs26 \cf0 \strokec3 from pydantic import BaseModel\
@@ -389,12 +137,12 @@ class ProjectState(BaseModel):\
 \f2\b\fs28 \cf0 \strokec3 \
 3.2 Artifact Redaction Policy\
 \pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
-\ls7\ilvl0
+\ls3\ilvl0
 \f3\b0\fs24 \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
 \outl0\strokewidth0 \strokec3 When Codex finishes a run, the complete terminal backtrace is piped into a local logs folder: 
 \f5\fs26 .loh/logs/\{ticket_id\}_\{timestamp\}.log
 \f3\fs24 .\
-\ls7\ilvl0\kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\ls3\ilvl0\kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
 \outl0\strokewidth0 \strokec3 A lightweight regex filter parses the log file, extracts the specific error type (e.g., 
 \f5\fs26 ModuleNotFoundError
 \f3\fs24 ), and appends 
@@ -412,7 +160,7 @@ class ProjectState(BaseModel):\
 
 \f2\b\fs28 \cf0 4.1 Command and Path Boundaries\
 \pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
-\ls8\ilvl0
+\ls4\ilvl0
 \fs24 \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
 \outl0\strokewidth0 \strokec3 Command Allowlists:
 \f3\b0  The 
@@ -424,7 +172,7 @@ class ProjectState(BaseModel):\
 \f3\fs24  or 
 \f5\fs26 &&
 \f3\fs24  outside the scope will trigger an instant security abort.\
-\ls8\ilvl0
+\ls4\ilvl0
 \f2\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
 \outl0\strokewidth0 \strokec3 Path Validation:
 \f3\b0  The runner must evaluate all path targets using 
@@ -432,7 +180,7 @@ class ProjectState(BaseModel):\
 \f3\fs24 . If Codex attempts to manipulate a directory outside the explicit 
 \f5\fs26 project_root
 \f3\fs24  boundary, the execution is blocked.\
-\ls8\ilvl0
+\ls4\ilvl0
 \f2\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
 \outl0\strokewidth0 \strokec3 Secret Redaction & Network Policy:
 \f3\b0  The logging layer must automatically scrub common credential pattern signatures (matching standard regex for AWS keys, Bearer tokens, passwords) before writing them to the log file or graph state. The sandbox should isolate the runtime environment network configuration via local firewalls (
@@ -442,11 +190,11 @@ class ProjectState(BaseModel):\
 
 \f2\b\fs36 \cf0 \strokec3 5. Research, Validation & Target Workflow\
 \pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
-\ls9\ilvl0
+\ls5\ilvl0
 \fs24 \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
 \outl0\strokewidth0 \strokec3 The User Problem:
 \f3\b0  Software developers and data analysts lose massive amounts of time manually checking syntax, waiting for scripts to finish, tracking down errors, and committing boilerplate code.\
-\ls9\ilvl0
+\ls5\ilvl0
 \f2\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
 \outl0\strokewidth0 \strokec3 Why LangGraph over Hermes Alone:
 \f3\b0  Native Hermes handles open-ended human-to-AI chat incredibly well. However, when executing a 10-step enterprise software build, open conversational histories inevitably suffer from context dilution. LangGraph forces the process to adhere to a predictable assembly line, turning a generic assistant into a reliable software factory.\

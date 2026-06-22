@@ -18,47 +18,7 @@ Configurable Success Criteria: Success metrics must be dynamic. For instance, a 
 3. State Schema & Artifact Architecture
 To resolve the conflict between saving state data and avoiding token bloat (context cleansing), the system splits data into Graph States (small, metadata-only) and File Artifacts (heavy text logs).
 3.1 The Persisted State Schema (ProjectState)
-The core ProjectState data object is intentionally stripped of raw terminal outputs to prevent context windows from expanding out of control.
-2. Robust Evaluation Layer
-The system must not rely on fragile string matching like "100% passed" to verify code. It requires structured validation.
-2.1 The Validation Gate (StrictEvaluator)
-Exit Codes: The graph edge must enforce that an execution path is valid only if the terminal returns an explicit exit code 0.
-Test Result Parsing: The evaluator must read structured test exports (e.g., pytest --junitxml=report.xml or JSON logs). The graph state will parse this file programmatically to extract exact metrics: passed, failed, and errors.
-Configurable Success Criteria: Success metrics must be dynamic. For instance, a ticket can define its threshold as: min_coverage=80% and failed_tests==0.
-3. State Schema & Artifact Architecture
-To resolve the conflict between saving state data and avoiding token bloat (context cleansing), the system splits data into Graph States (small, metadata-only) and File Artifacts (heavy text logs).
-3.1 The Persisted State Schema (ProjectState)
-The core ProjectState data object is intentionally stripped of raw terminal outputs to prevent context windows from expanding out of control.
-2. Robust Evaluation Layer
-The system must not rely on fragile string matching like "100% passed" to verify code. It requires structured validation.
-2.1 The Validation Gate (StrictEvaluator)
-Exit Codes: The graph edge must enforce that an execution path is valid only if the terminal returns an explicit exit code 0.
-Test Result Parsing: The evaluator must read structured test exports (e.g., pytest --junitxml=report.xml or JSON logs). The graph state will parse this file programmatically to extract exact metrics: passed, failed, and errors.
-Configurable Success Criteria: Success metrics must be dynamic. For instance, a ticket can define its threshold as: min_coverage=80% and failed_tests==0.
-3. State Schema & Artifact Architecture
-To resolve the conflict between saving state data and avoiding token bloat (context cleansing), the system splits data into Graph States (small, metadata-only) and File Artifacts (heavy text logs).
-3.1 The Persisted State Schema (ProjectState)
-The core ProjectState data object is intentionally stripped of raw terminal outputs to prevent context windows from expanding out of control.
-2. Robust Evaluation Layer
-The system must not rely on fragile string matching like "100% passed" to verify code. It requires structured validation.
-2.1 The Validation Gate (StrictEvaluator)
-Exit Codes: The graph edge must enforce that an execution path is valid only if the terminal returns an explicit exit code 0.
-Test Result Parsing: The evaluator must read structured test exports (e.g., pytest --junitxml=report.xml or JSON logs). The graph state will parse this file programmatically to extract exact metrics: passed, failed, and errors.
-Configurable Success Criteria: Success metrics must be dynamic. For instance, a ticket can define its threshold as: min_coverage=80% and failed_tests==0.
-3. State Schema & Artifact Architecture
-To resolve the conflict between saving state data and avoiding token bloat (context cleansing), the system splits data into Graph States (small, metadata-only) and File Artifacts (heavy text logs).
-3.1 The Persisted State Schema (ProjectState)
-The core ProjectState data object is intentionally stripped of raw terminal outputs to prevent context windows from expanding out of control.
-2. Robust Evaluation Layer
-The system must not rely on fragile string matching like "100% passed" to verify code. It requires structured validation.
-2.1 The Validation Gate (StrictEvaluator)
-Exit Codes: The graph edge must enforce that an execution path is valid only if the terminal returns an explicit exit code 0.
-Test Result Parsing: The evaluator must read structured test exports (e.g., pytest --junitxml=report.xml or JSON logs). The graph state will parse this file programmatically to extract exact metrics: passed, failed, and errors.
-Configurable Success Criteria: Success metrics must be dynamic. For instance, a ticket can define its threshold as: min_coverage=80% and failed_tests==0.
-3. State Schema & Artifact Architecture
-To resolve the conflict between saving state data and avoiding token bloat (context cleansing), the system splits data into Graph States (small, metadata-only) and File Artifacts (heavy text logs).
-3.1 The Persisted State Schema (ProjectState)
-The core ProjectState data object is intentionally stripped of raw terminal outputs to prevent context windows from expanding out of control.
+
 from pydantic import BaseModel
 from typing import Optional, Dict
 
